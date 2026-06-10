@@ -1,0 +1,16 @@
+{
+  "name": "prashant-verma-portfolio",
+  "version": "1.0.0",
+  "description": "Modern, conversion-focused portfolio and Topmate-style coaching landing page for Prashant Verma.",
+  "private": true,
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "portfolio",
+    "landing-page",
+    "agile-coach",
+    "frontend"
+  ]
+}
+

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Prashant's Website</title>
+    <!-- Font awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+
+    <!-- Security Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem('portfolio_admin_auth') !== 'true') {
+                document.getElementById('dashboard-view').classList.add('hidden');
+                document.getElementById('login-view').classList.remove('hidden');
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <!-- Login View -->
+    <div id="login-view" class="view-container active">
+        <div class="login-box glass-panel">
+            <div class="login-header">
+                <h2>Admin Login</h2>
+                <p>Welcome back, please secure your identity.</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+                <div id="login-error" class="error-text"></div>
+                <button type="submit" class="btn-primary w-100">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboard-view" class="view-container hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-shield-halved"></i> AdminPanel</h2>
+            </div>
+            <nav class="sidebar-nav" style="overflow-y: auto; height: calc(100vh - 160px);">
+                <ul>
+                    <li class="nav-item active" data-target="dashboard-content">
+                        <i class="fa-solid fa-chart-line"></i> Dashboard
+                    </li>
+                    <li class="nav-item" data-target="hero-content">
+                        <i class="fa-solid fa-heading"></i> Hero Section
+                    </li>
+                    <li class="nav-item" data-target="about-content">
+                        <i class="fa-solid fa-address-card"></i> About Section
+                    </li>
+                    <li class="nav-item" data-target="sessions-content">
+                        <i class="fa-solid fa-user-group"></i> 1:1 Sessions
+                    </li>
+                    <li class="nav-item" data-target="workshops-content">
+                        <i class="fa-solid fa-chalkboard-user"></i> Workshops & Products
+                    </li>
+                    <li class="nav-item" data-target="packages-content">
+                        <i class="fa-solid fa-box-open"></i> Packages
+                    </li>
+                    <li class="nav-item" data-target="testimonials-content">
+                        <i class="fa-solid fa-comments"></i> Testimonials
+                    </li>
+                    <li class="nav-item" data-target="faqs-content">
+                        <i class="fa-solid fa-circle-question"></i> FAQs
+                    </li>
+                    <li class="nav-item" onclick="window.open('index.html', '_blank')">
+                        <i class="fa-solid fa-eye"></i> Preview Site
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="btn-danger w-100">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar glass-panel">
+                <div class="breadcrumbs" id="current-page-title">Dashboard</div>
+                <div class="user-profile">
+                    <span>Admin User</span>
+                    <div class="avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard Content -->
+                <section id="dashboard-content" class="content-section active">
+                    <div class="section-header">
+                        <h2>Overview</h2>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon"><i class="fa-solid fa-user-group"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Sessions</h3>
+                                <p id="stat-total-sessions">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon stat-success"><i class="fa-solid fa-chalkboard-user"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Workshops</h3>
+                                <p id="stat-total-workshops">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon stat-success" style="color:#8b5cf6;"><i
+                                    class="fa-solid fa-box-open"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Packages</h3>
+                                <p id="stat-total-packages">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon stat-success" style="color:#f59e0b;"><i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Reviews</h3>
+                                <p id="stat-total-reviews">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Hero Section Content -->
+                <section id="hero-content" class="content-section">
+                    <div class="section-header">
+                        <h2>Hero Section Settings</h2>
+                        <button class="btn-primary" id="btn-save-hero">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Changes
+                        </button>
+                    </div>
+                    <div class="form-container glass-panel">
+                        <form id="hero-form">
+                            <div class="form-row split-2">
+                                <div class="input-group">
+                                    <label for="hero-title">Title</label>
+                                    <input type="text" id="hero-title" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="hero-status">Status Badge (e.g., Online)</label>
+                                    <input type="text" id="hero-status">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="hero-subtitle">Subtitle</label>
+                                    <input type="text" id="hero-subtitle" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="hero-tagline">Tagline</label>
+                                    <textarea id="hero-tagline" rows="2" required></textarea>
+                                </div>
+                            </div>
+                            <div class="form-row split-2">
+                                <div class="input-group">
+                                    <label for="hero-cover">Cover/Profile Image URL</label>
+                                    <input type="url" id="hero-cover" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Preview</label>
+                                    <img id="hero-cover-preview" src="" style="max-height:80px; border-radius:8px;"
+                                        alt="preview" />
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- About Section Content -->
+                <section id="about-content" class="content-section">
+                    <div class="section-header">
+                        <h2>About Section Settings</h2>
+                        <button class="btn-primary" id="btn-save-about">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Changes
+                        </button>
+                    </div>
+                    <div class="form-container glass-panel">
+                        <form id="about-form">
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="about-desc">About Description</label>
+                                    <textarea id="about-desc" rows="5"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="about-skills">Skills/Highlights (comma separated)</label>
+                                    <input type="text" id="about-skills"
+                                        placeholder="e.g. Agile Coaching, System Design, Team Leadership">
+                                </div>
+                            </div>
+                            <div class="form-row split-2">
+                                <div class="input-group">
+                                    <label for="about-image">About Image URL</label>
+                                    <input type="url" id="about-image">
+                                </div>
+                                <div class="input-group">
+                                    <label>Preview</label>
+                                    <img id="about-image-preview" src="" style="max-height:80px; border-radius:8px;"
+                                        alt="preview" />
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Sessions List -->
+                <section id="sessions-content" class="content-section">
+                    <div class="section-header">
+                        <h2>Manage 1:1 Sessions</h2>
+                        <button class="btn-primary" onclick="switchTab('create-session-content', 'Create Session')">
+                            <i class="fa-solid fa-plus"></i> Add New Session
+                        </button>
+                    </div>
+                    <div class="table-container glass-panel">
+                        <table class="workshops-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Title</th>
+                                    <th>Date/Time</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sessions-table-body">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Create/Edit Session Form -->
+                <section id="create-session-content" class="content-section">
+                    <div class="section-header">
+                        <h2 id="sess-form-section-title">Create Session</h2>
+                    </div>
+                    <div class="form-container glass-panel">
+                        <form id="session-form">
+                            <input type="hidden" id="sess-id">
+
+                            <div class="form-row split-2">
+                                <div class="input-group">
+                                    <label for="sess-title">Session Title</label>
+                                    <input type="text" id="sess-title" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="sess-image">Icon URL (SVG/Image)</label>
+                                    <input type="text" id="sess-image">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="sess-short-desc">Short Description</label>
+                                    <input type="text" id="sess-short-desc" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row split-2">
+                                <div class="input-group">
+                                    <label for="sess-tags">Category Info (e.g. 1:1 Call)</label>
+                                    <input type="text" id="sess-tags">
+                                </div>
+                                <div class="input-group">
+                                    <label for="sess-time">Time info (e.g. Video meeting • 45 mins)</label>
+                                    <input type="text" id="sess-time">
+                                </div>
+                            </div>
+
+                            <div class="form-row split-2">
+                                <div class="input-group">
+                                    <label for="sess-price">Price</label>
+                                    <input type="number" id="sess-price" min="0" step="0.01" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="sess-original-price">Original Price (optional)</label>
+                                    <input type="number" id="sess-original-price" min="0" step="0.01">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label>Status</label>
+                                    <div class="toggle-container">
+                                        <label class="switch">
+                                            <input type="checkbox" id="sess-status" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                        <span id="sess-status-label" class="status-active">Active</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary"
+                                    onclick="switchTab('sessions-content', '1:1 Sessions')">Cancel</button>
+                                <button type="submit" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save
+                                    Session</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+
+                <!-- Workshops List -->
+                <section id="workshops-content" class="content-section">
+                    <div class="section-header">
+                        <h2>Manage Workshops & Products</h2>
+                        <button class="btn-primary" onclick="switchTab('create-workshop-content', 'Create Workshop')">
+                            <i class="fa-solid fa-plus"></i> Add New Product
+                        </button>
+                    </div>
+                    <div class="table-container glass-panel">
+                        <table class="workshops-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Title</th>
+                                    <th>Date</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="workshops-table-body">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Create/Edit Workshop Form -->
+                <section id="create-workshop-content" class="content-section">
+                    <div class="section-header">
+                        <h2 id="form-section-title">Create Workshop/Product</h2>
+                    </div>
+                    <div class="form-container glass-panel">
+                        <form id="workshop-form">
+                            <input type="hidden" id="workshop-id">
+
+                            <div class="form-row split-2">
+                                <div class="input-group">
+                                    <label for="ws-title">Product Title</label>
+                                    <input type="text" id="ws-title" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="ws-image">Image / Thumbnail URL</label>
+                                    <input type="url" id="ws-image" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="ws-short-desc">Short Description</label>
+                                    <input type="text" id="ws-short-desc" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="ws-long-desc">Long Description / Modules</label>
+                                    <textarea id="ws-long-desc" rows="4"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-row split-3">
+                                <div class="input-group">
+                                    <label for="ws-date">Date</label>
+                                    <input type="date" id="ws-date">
+                                </div>
+                                <div class="input-group">
+                                    <label for="ws-time">Time & Timezone</label>
+                                    <input type="text" id="ws-time">
+                                </div>
+                                <div class="input-group">
+                                    <label for="ws-tags">Tags/Categories</label>
+                                    <input type="text" id="ws-tags" placeholder="e.g. Digital Product">
+                                </div>
+                            </div>
+
+                            <div class="form-row split-2">
+                                <div class="input-group">
+                                    <label for="ws-price">Price</label>
+                                    <input type="number" id="ws-price" min="0" step="0.01" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="ws-original-price">Original Price (optional)</label>
+                                    <input type="number" id="ws-original-price" min="0" step="0.01">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label>Status</label>
+                                    <div class="toggle-container">
+                                        <label class="switch">
+                                            <input type="checkbox" id="ws-status" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                        <span id="ws-status-label" class="status-active">Active</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary"
+                                    onclick="switchTab('workshops-content', 'Workshops & Products')">Cancel</button>
+                                <button type="submit" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save
+                                    Product</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Packages List -->
+                <section id="packages-content" class="content-section">
+                    <div class="section-header">
+                        <h2>Manage Packages</h2>
+                        <button class="btn-primary" onclick="switchTab('create-package-content', 'Create Package')">
+                            <i class="fa-solid fa-plus"></i> Add New Package
+                        </button>
+                    </div>
+                    <div class="table-container glass-panel">
+                        <table class="workshops-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Package Name</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="packages-table-body">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Create/Edit Package Form -->
+                <section id="create-package-content" class="content-section">
+                    <div class="section-header">
+                        <h2 id="pkg-form-section-title">Create Package</h2>
+                    </div>
+                    <div class="form-container glass-panel">
+                        <form id="package-form">
+                            <input type="hidden" id="pkg-id">
+
+                            <div class="form-row split-2">
+                                <div class="input-group">
+                                    <label for="pkg-name">Package Name</label>
+                                    <input type="text" id="pkg-name" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="pkg-image">Image / Icon URL</label>
+                                    <input type="url" id="pkg-image" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row split-2">
+                                <div class="input-group">
+                                    <label for="pkg-price">Price</label>
+                                    <input type="number" id="pkg-price" min="0" step="0.01" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="pkg-original-price">Original Price</label>
+                                    <input type="number" id="pkg-original-price" min="0" step="0.01">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="pkg-desc">Features / Description</label>
+                                    <textarea id="pkg-desc" rows="4" required
+                                        placeholder="Describe features separated by enter or commas."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label>Status</label>
+                                    <div class="toggle-container">
+                                        <label class="switch">
+                                            <input type="checkbox" id="pkg-status" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                        <span id="pkg-status-label" class="status-active">Active</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary"
+                                    onclick="switchTab('packages-content', 'Packages')">Cancel</button>
+                                <button type="submit" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save
+                                    Package</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Testimonials List -->
+                <section id="testimonials-content" class="content-section">
+                    <div class="section-header">
+                        <h2>Manage Testimonials</h2>
+                    </div>
+                    <div class="table-container glass-panel">
+                        <table class="workshops-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Date/Role</th>
+                                    <th>Review Text</th>
+                                    <th>Rating</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="testimonials-table-body">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- FAQs List -->
+                <section id="faqs-content" class="content-section">
+                    <div class="section-header">
+                        <h2>Manage FAQs</h2>
+                        <button class="btn-primary" onclick="switchTab('create-faq-content', 'Create FAQ')">
+                            <i class="fa-solid fa-plus"></i> Add New FAQ
+                        </button>
+                    </div>
+                    <div class="table-container glass-panel">
+                        <table class="workshops-table">
+                            <thead>
+                                <tr>
+                                    <th>Question</th>
+                                    <th>Answer</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="faqs-table-body">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Create/Edit FAQ Form -->
+                <section id="create-faq-content" class="content-section">
+                    <div class="section-header">
+                        <h2 id="faq-form-section-title">Create FAQ</h2>
+                    </div>
+                    <div class="form-container glass-panel">
+                        <form id="faq-form">
+                            <input type="hidden" id="faq-id">
+
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="faq-question">Question</label>
+                                    <input type="text" id="faq-question" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="faq-answer">Answer</label>
+                                    <textarea id="faq-answer" rows="4" required></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary"
+                                    onclick="switchTab('faqs-content', 'FAQs')">Cancel</button>
+                                <button type="submit" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save
+                                    FAQ</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Overlay for Deletion Confirmation -->
+    <div id="delete-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h3>Delete Item?</h3>
+            <p>Are you sure you want to delete this item? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="btn-cancel-delete" class="btn-secondary">Cancel</button>
+                <button id="btn-confirm-delete" class="btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification for Actions -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

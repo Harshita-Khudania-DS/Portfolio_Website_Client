@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PRASHANT VERMA - Topmate Profile">
+    <title>PRASHANT VERMA | AI-enabled Scrum Masters, Agile Coaches & PMs</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .original-price {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+    <!-- Decorative background blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <header class="header">
+        <div class="container nav-container">
+            <div class="brand">
+                <span class="brand-text">P. Verma</span>
+            </div>
+            <button id="theme-toggle" class="btn-icon" aria-label="Toggle Theme">
+                <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="hidden">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero container fade-in-up">
+            <div class="hero-content">
+                <div class="profile-img-container">
+                    <img id="hero-cover" src="https://static.topmate.io/4FQbudj6fkJL4QocWhaBb6.jpg" alt="Profile"
+                        class="profile-img" style="object-position: top;" />
+                    <div class="status-badge">
+                        <span class="pulse-dot"></span> <span id="hero-status">Online</span>
+                    </div>
+                </div>
+                <h1 class="hero-title" id="hero-title">PRASHANT VERMA</h1>
+                <h2 class="hero-subtitle" id="hero-subtitle">Helping professionals become <span
+                        class="text-gradient">𝗔𝗜-𝗲𝗻𝗮𝗯𝗹𝗲𝗱</span> 𝗦𝗰𝗿𝘂𝗺 𝗠𝗮𝘀𝘁𝗲𝗿𝘀, 𝗔𝗴𝗶𝗹𝗲
+                    𝗖𝗼𝗮𝗰𝗵𝗲𝘀 & 𝗣𝗠𝘀</h2>
+                <p class="hero-tagline" id="hero-tagline">job-ready, confident & leadership-driven. From 𝗔𝗜 &
+                    𝗔𝗴𝗲𝗻𝘁𝗶𝗰 𝗔𝗜 𝗶𝗻 𝗦𝗰𝗿𝘂𝗺 to real-world tools & prompts.</p>
+
+                <div class="stats-grid mb-4" style="border: none; padding-top: 0; margin-top: 0;">
+                    <div class="stat-item">
+                        <span class="stat-value text-gradient" style="font-size: 1.2rem;">6,000+</span>
+                        <span class="stat-label">Empowered</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value text-gradient" style="font-size: 1.2rem;">1,500+</span>
+                        <span class="stat-label">Sessions</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value text-gradient" style="font-size: 1.2rem;">4.73/5</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value text-gradient" style="font-size: 1.2rem;">11,372+</span>
+                        <span class="stat-label">Bookings</span>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#offerings" class="btn btn-primary">Book a Session</a>
+                    <a href="#offerings" class="btn btn-secondary">View Products</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section (Dynamic) -->
+        <section id="about-section" class="section container fade-in-up hidden"
+            style="padding: 2rem 0; margin-top:2rem;">
+            <div
+                style="background: var(--surface-bg); border-radius: 12px; padding: 2rem; border: 1px solid var(--border-color); display:flex; gap:2rem; align-items:center;">
+                <div style="flex:1;">
+                    <h3 style="margin-bottom:1rem; font-size:1.5rem;">About Me</h3>
+                    <p id="about-desc" style="line-height:1.6; color:var(--text-muted);"></p>
+                    <div style="margin-top:1.5rem;">
+                        <strong style="display:block; margin-bottom:0.5rem;">Core Skills:</strong>
+                        <div id="about-skills" style="display:flex; flex-wrap:wrap; gap:0.5rem;"></div>
+                    </div>
+                </div>
+                <div id="about-img-container" style="flex-shrink:0;">
+                    <img id="about-img" src="" alt="About"
+                        style="width:200px; height:200px; object-fit:cover; border-radius:12px; border:2px solid var(--border-color);" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Offerings with Tabs -->
+        <section id="offerings" class="section container fade-in-up">
+            <div class="tabs-container mb-4" id="offerings-tabs"
+                style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-start; margin-bottom: 2rem;">
+                <button class="btn btn-outline btn-sm tab-btn active" data-tab="all"
+                    style="border-radius: 20px;">All</button>
+            </div>
+
+            <div class="grid offerings-grid" id="offerings-grid"
+                style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                <!-- Dynamically rendered -->
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="section container fade-in-up">
+            <div class="section-header">
+                <h3 class="section-title">Ratings and feedback</h3>
+                <p class="section-desc">Based on verified reviews</p>
+            </div>
+
+            <div class="grid testimonials-grid" id="testimonials-grid">
+                <!-- Dynamically rendered -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <span class="brand-text">PRASHANT VERMA</span>
+                <p class="muted mt-2">Helping professionals become AI-enabled Scrum Masters</p>
+            </div>
+            <div class="footer-links">
+                <a href="#offerings">Offerings</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p class="muted">&copy; 2024 PRASHANT VERMA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
